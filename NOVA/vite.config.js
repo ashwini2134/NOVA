@@ -12,15 +12,14 @@ export default defineConfig({
     }),
   ],
   server: {
-    port: 3000, // Change this to whatever port you prefer
-    open: true,  // Optional: automatically opens browser when dev server starts
-        proxy: {
+    port: 3000,
+    open: true,
+    proxy: {
       '/api': {
         target: 'http://localhost:3001'
       }
-  }
-
-},
+    }
+  },
    build: {
     outDir: 'dist',
     sourcemap: false, // Disable in production for smaller bundle

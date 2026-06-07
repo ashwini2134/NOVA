@@ -11,6 +11,7 @@ const Navbar: React.FC = (): React.JSX.Element => {
       // Ensure static background colors are applied on internal pages immediately
       if (location.pathname === '/sprints') setNavBackground('linear-gradient(135deg, rgba(2, 10, 20, 0.85), rgba(10, 58, 122, 0.85), rgba(4, 18, 38, 0.85))')
       else if (location.pathname === '/register') setNavBackground('linear-gradient(135deg, rgba(26, 4, 16, 0.85), rgba(95, 10, 58, 0.85), rgba(38, 6, 26, 0.85))')
+      else if (location.pathname === '/connect') setNavBackground('linear-gradient(135deg, rgba(11, 17, 32, 0.9), rgba(255, 159, 28, 0.08), rgba(17, 24, 39, 0.9))')
       else if (location.pathname === '/events') setNavBackground('linear-gradient(135deg, rgba(20, 10, 2, 0.85), rgba(122, 46, 5, 0.85), rgba(42, 18, 4, 0.85))')
       else setNavBackground('rgba(10, 10, 10, 0.6)')
       return
@@ -99,6 +100,15 @@ const Navbar: React.FC = (): React.JSX.Element => {
           </li>
           <li>
             <Link
+              to="/connect"
+              className={isActiveLink('/connect') ? 'active' : ''}
+              onClick={closeMenu}
+            >
+              Connect
+            </Link>
+          </li>
+          <li>
+            <Link
               to="/register"
               className={`register-btn ${isActiveLink('/register') ? 'active' : ''}`}
               onClick={closeMenu}
@@ -106,6 +116,7 @@ const Navbar: React.FC = (): React.JSX.Element => {
               Join us
             </Link>
           </li>
+
         </ul>
       </div>
 

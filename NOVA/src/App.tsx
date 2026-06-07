@@ -9,6 +9,7 @@ import AdminPanel from './admin/AdminPanel'
 import Register from './pages/Register'
 import Sprints from './pages/Sprints'
 import IdeasprintPage from './pages/IdeasprintPage'
+import Connect from './pages/Connect'
 
 const Rules: React.FC = (): React.JSX.Element => <div>Rules Page</div>
 
@@ -29,7 +30,9 @@ const AppContent: React.FC = (): React.JSX.Element => {
           <Route path="/" element={<Home />} />
           <Route path="/sprints" element={<Sprints />} />
           <Route path="/ideasprint" element={<IdeasprintPage />} />
+          <Route path="/connect" element={<Connect />} />
           <Route path="/rules" element={<Rules />} />
+
           <Route path="/register" element={<Register />} />
           <Route path="/admin" element={<AdminPanel />} />
         </Routes>

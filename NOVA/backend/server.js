@@ -10,6 +10,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 
 import AnnouncementService from './AnnouncementService.js';
+import ConnectService from './ConnectService.js';
 
 // Load environment variablesco
 dotenv.config();
@@ -523,6 +524,148 @@ app.delete('/api/announcements/:id', authenticateAdmin, async (req, res) => {
     }
   }
 });
+
+// ============================================
+// CONNECT ENDPOINTS (PEER HUB)
+// ============================================
+
+// Get all profiles
+app.get('/api/connect/profiles', async (req, res) => {
+  try {
+    const profiles = await ConnectService.getProfiles();
+    res.json({ success: true, profiles });
+  } catch (error) {
+    console.error('[API] GET connect profiles error:', error);
+    res.status(500).json({ success: false, message: 'Failed to fetch student profiles' });
+  }
+});
+
+// Create/Update profile
+app.post('/api/connect/profiles', async (req, res) => {
+  try {
+    const profileData = req.body;
+    
+    // Validate inputs
+    if (!profileData.name || !profileData.rollNo || !profileData.email || !profileData.year || !profileData.department) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name, Roll Number, Email, Year, and Department are required'
+      });
+    }
+
+    // Email validation
+    if (!isValidMVSRECEmail(profileData.email)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please use your official MVSREC college email (2451xx-xxx-xxx@mvsrec.edu.in)!'
+      });
+    }
+
+    const updatedProfile = await ConnectService.upsertProfile(profileData);
+    res.json({
+      success: true,
+      message: 'Profile saved successfully!',
+      profile: updatedProfile
+    });
+  } catch (error) {
+    console.error('[API] POST connect profile error:', error);
+    res.status(500).json({ success: false, message: 'Failed to save student profile' });
+  }
+});
+
+// Get all teammate finder listings
+app.get('/api/connect/listings', async (req, res) => {
+  try {
+    const listings = await ConnectService.getListings();
+    res.json({ success: true, listings });
+  } catch (error) {
+    console.error('[API] GET connect listings error:', error);
+    res.status(500).json({ success: false, message: 'Failed to fetch teammate listings' });
+  }
+});
+
+// Create teammate listing
+app.post('/api/connect/listings', async (req, res) => {
+  try {
+    const listingData = req.body;
+    
+    // Validate inputs
+    if (!listingData.creatorEmail || !listingData.creatorName || !listingData.title || !listingData.description || !listingData.projectType || !listingData.roleNeeded || !listingData.contactInfo) {
+      return res.status(400).json({
+        success: false,
+        message: 'All fields are required to post a teammate request'
+      });
+    }
+
+    // Email validation
+    if (!isValidMVSRECEmail(listingData.creatorEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Creator email must be a valid official MVSREC email!'
+      });
+    }
+
+    const newListing = await ConnectService.createListing(listingData);
+    res.json({
+      success: true,
+      message: 'Teammate request posted successfully!',
+      listing: newListing
+    });
+  } catch (error) {
+    console.error('[API] POST connect listing error:', error);
+    res.status(500).json({ success: false, message: 'Failed to post teammate listing' });
+  }
+});
+
+// Record interest in a listing
+app.post('/api/connect/listings/:id/interest', async (req, res) => {
+  try {
+    const updatedListing = await ConnectService.incrementInterest(req.params.id);
+    res.json({
+      success: true,
+      message: 'Interest recorded!',
+      listing: updatedListing
+    });
+  } catch (error) {
+    console.error('[API] POST connect interest error:', error);
+    res.status(500).json({ success: false, message: 'Failed to record interest' });
+  }
+});
+
+// Record a vibe check on a profile
+app.post('/api/connect/profiles/:id/vibe', async (req, res) => {
+  try {
+    const updatedProfile = await ConnectService.incrementVibes(req.params.id);
+    res.json({
+      success: true,
+      message: 'Vibe check recorded!',
+      profile: updatedProfile
+    });
+  } catch (error) {
+    console.error('[API] POST connect profile vibe error:', error);
+    res.status(500).json({ success: false, message: 'Failed to record vibe check' });
+  }
+});
+
+// Endorse a skill on a profile
+app.post('/api/connect/profiles/:id/endorse', async (req, res) => {
+  try {
+    const { skill } = req.body;
+    if (!skill) {
+      return res.status(400).json({ success: false, message: 'Skill name is required' });
+    }
+    const updatedProfile = await ConnectService.endorseSkill(req.params.id, skill);
+    res.json({
+      success: true,
+      message: `Endorsed ${skill}!`,
+      profile: updatedProfile
+    });
+  } catch (error) {
+    console.error('[API] POST connect skill endorse error:', error);
+    res.status(500).json({ success: false, message: 'Failed to record skill endorsement' });
+  }
+});
+
 
 // ============================================
 // HELPER FUNCTIONS
@@ -1133,6 +1276,21 @@ app.get('/api/test', (req, res) => {
     message: 'Server is running!',
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'development'
+  });
+});
+
+// Root endpoint for quick verification
+app.get('/', (req, res) => {
+  res.json({
+    message: 'NOVA backend is running',
+    status: 'ok',
+    version: '1.0.0',
+    api: {
+      health: '/api/health',
+      test: '/api/test',
+      announcements: '/api/announcements',
+      connect: '/api/connect/profiles'
+    }
   });
 });
 

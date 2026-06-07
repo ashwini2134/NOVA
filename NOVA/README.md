@@ -1,7 +1,24 @@
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## NOVA Brand Update
 
+This project includes a custom hero redesign and warm orange theme for the NOVA landing experience.
+
+Features:
+- Full-screen hero section with a bold NOVA brand presentation
+- Unified warm orange/light palette across mission, vision, team, and about sections
+- Consistent card backgrounds, icon accents, and hover states for a cohesive visual system
+
+Live demo pitch:
+> "NOVA now opens with a modern full-screen hero that feels polished and immersive, then carries that same warm, energetic orange identity through every major section. The mission, vision, team, and about blocks all read as one unified experience instead of separate color islands — making the page feel premium, cohesive, and ready for a 3–5 minute walkthrough."
+
+Live demo instructions:
+- Install dependencies: `npm install`
+- Start local dev server: `npm run dev`
+- Open the site in your browser and walk through the hero, mission, vision, team, and about sections
+
+Currently, the project builds successfully with the updated theme.
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh

@@ -1,6 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { SplineScene } from '../SplineScene'
+import './HeroSection.css'
+
+const astronautImage = new URL('/images/hero/astronaut.png', import.meta.url).href;
 
 const HeroSection: React.FC = (): React.JSX.Element => {
   const scrollToSection = (sectionId: string): void => {
@@ -11,41 +13,25 @@ const HeroSection: React.FC = (): React.JSX.Element => {
   }
 
   return (
-    <>
-      <section id="home" className="hero">
-        <div className="hero-split-layout">
+    <section id="home" className="nova-hero">
+      <div className="hero-overlay" />
 
-          {/* Left Column Content */}
-          <div className="hero-content left-align" data-aos="fade-up" data-aos-duration="1000">
-            <div className="typing-container">
-              <h1 className="typing-text">Welcome to <span className="highlight">NOVA</span></h1>
-            </div>
-            <h2 className="delayed-reveal-1">Network of Visionary Aspirants</h2>
-            <p className="delayed-reveal-2">Empowering students to innovate, collaborate, and excel in the world of technology</p>
-            <div className="hero-buttons delayed-reveal-3">
-              <button
-                onClick={() => scrollToSection('about')}
-                className="btn primary-btn"
-              >
-                Learn More
-              </button>
-              <Link to="/register" className="btn secondary-btn">
-                Join Us
-              </Link>
-            </div>
-          </div>
+      <div className="hero-content">
+        <p className="hero-subtitle">Network of Visionary Aspirants</p>
+        <h1 className="hero-title">NOVA</h1>
+        <p className="hero-tagline">Explore the infinite.</p>
+        <button className="hero-cta" onClick={() => scrollToSection('events')}>See Events ↗</button>
+      </div>
 
-          {/* Right Column Spline 3D Scene */}
-          <div className="hero-spline-container" data-aos="fade-left" data-aos-duration="1200">
-            <SplineScene
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-              className="spline-canvas"
-            />
-          </div>
+      <img
+        src={astronautImage}
+        alt="Astronaut"
+        className="astronaut-image"
+        loading="eager"
+      />
 
-        </div>
-      </section>
-    </>
+      <div className="planet-glow" />
+    </section>
   )
 }
 

@@ -1,0 +1,193 @@
+{
+  "profiles": [
+    {
+      "id": "P_1",
+      "name": "Eshank Chakravarthy",
+      "rollNo": "245122733001",
+      "email": "245122733001@mvsrec.edu.in",
+      "phone": "9642200046",
+      "year": "3",
+      "department": "CSE",
+      "skills": [
+        "React",
+        "Node.js",
+        "Express",
+        "Tailwind CSS",
+        "MongoDB"
+      ],
+      "bio": "CSE-NOVA Student Coordinator. Love building web applications, organizing tech events, and pairing up for late-night hackathons.",
+      "github": "https://github.com/eshank-c",
+      "linkedin": "https://linkedin.com/in/eshank-chakravarthy",
+      "isAvailable": true,
+      "createdAt": "2026-05-08T08:50:19.873Z",
+      "vibes": 13,
+      "skillsEndorsements": {
+        "React": 6,
+        "Node.js": 3,
+        "Express": 2,
+        "Tailwind CSS": 4,
+        "MongoDB": 1
+      },
+      "lookingFor": [
+        "Hackathon partners",
+        "AI teammates",
+        "Startup collaborators"
+      ]
+    },
+    {
+      "id": "P_2",
+      "name": "Vishnu Sai Yadav",
+      "rollNo": "245122737012",
+      "email": "245122737012@mvsrec.edu.in",
+      "phone": "8008520760",
+      "year": "3",
+      "department": "IT",
+      "skills": [
+        "Python",
+        "Django",
+        "Machine Learning",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "bio": "NOVA Student Coordinator & tech enthusiast. Specialize in backend scaling and data models. Looking for frontend collaborators for upcoming sprints.",
+      "github": "https://github.com/vishnusai-y",
+      "linkedin": "https://linkedin.com/in/vishnusai-yadav",
+      "isAvailable": true,
+      "createdAt": "2026-05-13T08:50:19.875Z",
+      "vibes": 9,
+      "skillsEndorsements": {
+        "Python": 4,
+        "Django": 3,
+        "Machine Learning": 4,
+        "FastAPI": 2,
+        "PostgreSQL": 1
+      },
+      "lookingFor": [
+        "UI/UX Designers",
+        "Hackathon partners",
+        "Open source contributors"
+      ]
+    },
+    {
+      "id": "P_3",
+      "name": "Ananya Rao",
+      "rollNo": "245123735045",
+      "email": "245123735045@mvsrec.edu.in",
+      "phone": "9876543210",
+      "year": "2",
+      "department": "ECE",
+      "skills": [
+        "UI/UX Design",
+        "Figma",
+        "HTML/CSS",
+        "Adobe XD",
+        "Wireframing"
+      ],
+      "bio": "Passionate UI/UX designer. I enjoy crafting modern glassmorphic web aesthetics and conducting user research. Seeking frontend engineers to bring designs to life.",
+      "github": "",
+      "linkedin": "https://linkedin.com/in/ananya-rao-design",
+      "isAvailable": true,
+      "createdAt": "2026-05-28T08:50:19.875Z",
+      "vibes": 15,
+      "skillsEndorsements": {
+        "UI/UX Design": 6,
+        "Figma": 5,
+        "HTML/CSS": 3
+      },
+      "lookingFor": [
+        "Backend Developer",
+        "Startup collaborators",
+        "Hackathon partners"
+      ]
+    },
+    {
+      "id": "P_4",
+      "name": "Abhinav Reddy",
+      "rollNo": "245121733121",
+      "email": "245121733121@mvsrec.edu.in",
+      "phone": "7654321098",
+      "year": "4",
+      "department": "CSE",
+      "skills": [
+        "Next.js",
+        "TypeScript",
+        "GraphQL",
+        "Docker",
+        "AWS"
+      ],
+      "bio": "Final year student. Full-stack developer with internship experience. Open to mentoring junior developers and working on impact projects for the college.",
+      "github": "https://github.com/abhinav-reddy",
+      "linkedin": "https://linkedin.com/in/abhinav-r",
+      "isAvailable": false,
+      "createdAt": "2026-04-28T08:50:19.875Z",
+      "vibes": 18,
+      "skillsEndorsements": {
+        "Next.js": 7,
+        "TypeScript": 6,
+        "GraphQL": 4,
+        "Docker": 3,
+        "AWS": 4
+      },
+      "lookingFor": [
+        "AI teammates",
+        "Mentor / Guidance",
+        "Open source contributors"
+      ]
+    }
+  ],
+  "listings": [
+    {
+      "id": "L_1",
+      "creatorEmail": "245122733001@mvsrec.edu.in",
+      "creatorName": "Eshank Chakravarthy",
+      "title": "Need ML Developer for Novathon Hackathon",
+      "description": "We are developing an AI-driven smart classroom feedback system for MVSR. We have a robust React dashboard ready, but need someone to help with model integration (sentiment analysis + OCR) and FastAPI endpoints.",
+      "projectType": "Hackathon",
+      "roleNeeded": "AI / ML Developer",
+      "skillsRequired": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "NLP"
+      ],
+      "contactInfo": "9642200046 (WhatsApp) / eshank@thenova.club",
+      "createdAt": "2026-06-02T08:50:19.875Z",
+      "status": "open",
+      "interests": 3
+    },
+    {
+      "id": "L_2",
+      "creatorEmail": "245122737012@mvsrec.edu.in",
+      "creatorName": "Vishnu Sai Yadav",
+      "title": "Looking for UI/UX Designer for Event Organizer Platform",
+      "description": "Building an automated portal for college clubs to register events, display schedules, and coordinate team roles. I am handling the backend, but need a talented designer to create a dark-themed responsive UI mockup in Figma.",
+      "projectType": "Open Source",
+      "roleNeeded": "UI/UX Designer",
+      "skillsRequired": [
+        "Figma",
+        "Design Systems",
+        "Prototyping"
+      ],
+      "contactInfo": "8008520760 (Call/Text)",
+      "createdAt": "2026-06-05T08:50:19.875Z",
+      "status": "open",
+      "interests": 1
+    },
+    {
+      "id": "L_1780836560666",
+      "creatorEmail": "245124750305@mvsrec.edu.in",
+      "creatorName": "Ash",
+      "title": "ML",
+      "description": "Its an LMS project",
+      "projectType": "Hackathon",
+      "roleNeeded": "Fullstack Developer",
+      "skillsRequired": [
+        "Python"
+      ],
+      "contactInfo": "7093860870",
+      "createdAt": "2026-06-07T12:49:20.667Z",
+      "status": "open",
+      "interests": 0
+    }
+  ]
+}
